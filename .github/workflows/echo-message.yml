@@ -1,0 +1,21 @@
+name: Echo Message (shared)
+
+on:
+  workflow_call:
+    inputs:
+      message:
+        description: Message to echo
+        type: string
+        required: false
+        default: Hello from the shared workflow
+
+permissions: {}
+
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Echo message
+        env:
+          MESSAGE: ${{ inputs.message }}
+        run: echo "$MESSAGE"

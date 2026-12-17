@@ -1,0 +1,16 @@
+name: Test Echo
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  call-shared:
+    # Same-repo call. From another repo use:
+    # uses: <owner>/example-shared-workflow/.github/workflows/echo-message.yml@<tag-or-sha>
+    uses: ./.github/workflows/echo-message.yml
+    with:
+      message: Hello from the caller workflow
